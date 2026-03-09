@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей любимой 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Comfortaa', cursive;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:url('sakura.jpg') center/cover no-repeat;
+}
+
+/* затемнение */
+body::before{
+content:'';
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,182,193,0.4);
+backdrop-filter:blur(4px);
+z-index:-1;
+}
+
+.container{
+max-width:800px;
+padding:20px;
+}
+
+h1{
+font-size:26px;
+margin-bottom:30px;
+text-shadow:0 0 15px #ff69b4;
+}
+
+button{
+padding:15px 40px;
+border:none;
+border-radius:30px;
+background:#ff69b4;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 20px #ff69b4;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff85c1;
+}
+
+#loveText{
+display:none;
+margin-top:30px;
+max-height:60vh;
+overflow-y:auto;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+animation:fadeIn 3s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* падающие элементы */
+.fall{
+position:fixed;
+top:-100px;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Любимая, этот сайт я создал для тебя в честь 14го февраля 💖</h1>
+<button onclick="startLove()">Нажми на меня 💕</button>
+
+<div id="loveText">
+
+<b>Моей любимой…</b><br><br>
+
+Это наше первое 14 февраля.<br>
+Первый День святого Валентина, который у нас есть, и он особенный уже потому, что он — наш.<br>
+Даже если между нами километры, даже если мы ещё ни разу не держали друг друга за руку, я чувствую тебя так, будто ты рядом со мной каждую секунду.<br><br>
+
+Мы с тобой вместе уже восемь месяцев.<br>
+Восемь месяцев чувств, ожиданий, тёплых слов, переписок до глубокой ночи, улыбок от каждого твоего сообщения.<br>
+И знаешь, это самое удивительное — как человек, которого ты ещё не обнял, может стать таким родным, таким близким и таким важным.<br><br>
+
+Ты — тот человек, который делает мои обычные дни светлее.<br>
+Когда ты пишешь, внутри будто зажигается маленькое солнце.<br>
+Когда ты смеёшься, даже через экран, я чувствую тепло.<br>
+Когда тебе грустно, мне хочется обнять тебя сильнее всего на свете и сказать, что ты никогда не будешь одна.<br><br>
+
+Я люблю тебя не за что-то конкретное...<br><br>
+
+Да, мы далеко друг от друга.<br>
+Но любовь не измеряется расстоянием.<br><br>
+
+Котеночек мой…<br>
+Ты моё чудо.<br>
+Ты моя радость.<br>
+Ты мой уют в этом мире.<br><br>
+
+Я выбираю тебя. Каждый день.<br><br>
+
+Я люблю тебя.<br>
+С этим первым нашим 14 февраля, моя любимая 🥰❤️💋
+
+</div>
+</div>
+
+<script>
+function startLove(){
+
+document.getElementById("loveText").style.display="block";
+
+/* лепестки */
+setInterval(()=>{
+createElement("🌸",30);
+},300);
+
+/* сердечки */
+setInterval(()=>{
+createElement("💖",25);
+},500);
+
+/* котики */
+setInterval(()=>{
+createImage("cat1.jpg",80);
+createImage("cat2.jpg",80);
+},2000);
+}
+
+function createElement(symbol,size){
+let el=document.createElement("div");
+el.className="fall";
+el.innerHTML=symbol;
+el.style.left=Math.random()*100+"vw";
+el.style.fontSize=size+"px";
+el.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(el);
+setTimeout(()=>{el.remove();},10000);
+}
+
+function createImage(src,size){
+let img=document.createElement("img");
+img.src=src;
+img.className="fall";
+img.style.left=Math.random()*100+"vw";
+img.style.width=size+"px";
+img.style.animationDuration="8s";
+document.body.appendChild(img);
+setTimeout(()=>{img.remove();},10000);
+}
+</script>
+
+</body>
+</html>
